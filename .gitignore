@@ -13,6 +13,7 @@
 !/.gitattributes
 !/.gitignore
 !/CHANGELOG.md
+!/LICENSE
 !/PRIVACY.md
 !/README.md
 !/assets/agy-start-base.webp

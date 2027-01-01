@@ -21,7 +21,7 @@ START = "assets/agy-start.webp"
 BASE = "assets/agy-start-base.webp"
 FIXED_TIME = (1980, 1, 1, 0, 0, 0)
 SHARED = frozenset("""
-README.md PRIVACY.md CHANGELOG.md plugin.json package.json
+README.md PRIVACY.md CHANGELOG.md LICENSE plugin.json package.json
 assets/agy-start-base.webp assets/logo.svg assets/seaside.webp
 lib/desktop.mjs lib/library.mjs lib/media.mjs lib/native-frame.mjs
 lib/options.mjs lib/poster.mjs lib/service.mjs lib/ui-source.mjs

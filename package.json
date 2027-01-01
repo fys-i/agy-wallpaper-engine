@@ -2,6 +2,7 @@
   "name": "agy-wallpaper-engine",
   "version": "0.1.6",
   "private": true,
+  "license": "MIT",
   "description": "Local Wallpaper Engine backgrounds for Antigravity Desktop",
   "type": "module",
   "engines": {
