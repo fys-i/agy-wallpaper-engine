@@ -1,0 +1,220 @@
+/* One fixed background below the app. Chrome stays in its original stacking
+   and drag regions. Only surfaces identified by integration.js are tinted. */
+body[data-awe-mode] {
+  isolation:isolate;
+  --awe-ink: 9 17 34;
+  --awe-line: 225 237 255;
+}
+body[data-awe-mode="light"] { --awe-ink: 246 249 255; --awe-line: 35 52 77; }
+#agy-we-background {
+  position:fixed!important; inset:0!important; z-index:-1!important;
+  overflow:hidden!important; pointer-events:none!important; contain:strict;
+  background-color:rgb(var(--awe-ink, 12 20 35));
+  user-select:none!important; -webkit-app-region:no-drag;
+}
+#agy-we-background[hidden] {display:none!important}
+#agy-we-background * { pointer-events:none!important; box-sizing:border-box; }
+#agy-we-background .awe-picture {
+  position:absolute; inset:calc(-1 * var(--awe-margin,0px));
+  filter:var(--awe-filter,none); overflow:hidden;
+}
+#agy-we-background :is(img,canvas,video,iframe) {
+  position:absolute!important; inset:0!important; display:block; width:100%!important; height:100%!important;
+  max-width:none!important; max-height:none!important; object-fit:var(--awe-fit,cover);
+  border:0!important; transition:opacity 220ms ease-out;
+}
+body:not([data-awe-mode]) #agy-we-background {background-color:transparent}
+body:not([data-awe-mode]) #agy-we-background::after {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  /* Fade only in the interactive mock. On desktop a decoded image takes
+     over the native preset in a single compositor pass, even for stills. */
+  #agy-we-background:not([data-awe-desktop]) :is(img,canvas):not([data-awe-poster]) {animation:awe-enter 180ms ease-out}
+  @keyframes awe-enter {from {opacity:0}}
+}
+#agy-we-background::after {
+  content:""; position:absolute; inset:0;
+  background-color:rgb(var(--awe-ink) / var(--awe-dim,.28));
+}
+body[data-awe-mode] [data-awe-surface="clear"] {
+  background-color:transparent!important; background-image:none!important;
+}
+/* Inset desktop shell (2.43+). The right-aligned dock and its controls
+   spacer are siblings. Scope the reset to their backings, never the buttons
+   or their popovers. CSS also covers their first frame and React remounts. */
+body[data-awe-mode] [data-testid="window-controls-reserve"],
+body[data-awe-mode] .absolute.right-0 > .relative.flex.items-center:has(
+  [data-testid="toggle-aux-sidebar"],[data-testid="toggle-maximize-pane"],
+  + [data-testid="window-controls-reserve"]
+) {
+  background-color:transparent!important;
+  background-image:none!important;
+}
+/* Keep native theme images visible until a decoded frame is ready. Keep
+   their layout intact and restore them automatically on detach or disable. */
+body[data-awe-mode] :is([data-plugin-theme-wallpaper="home"],[data-plugin-theme-wallpaper="chat"]) {
+  visibility:hidden!important;
+}
+body[data-awe-mode] [data-awe-surface="sidebar"] {
+  --awe-accent: 177 211 255;
+  --awe-tint: 116 174 255;
+  --awe-pressed: 255 255 255;
+  --awe-caption: 220 231 248;
+  --awe-quiet: 205 223 250;
+  --awe-selection: .17;
+  --awe-hover: .11;
+  background-color:rgb(var(--awe-ink) / calc(var(--awe-glass, .72) * .69))!important;
+  background-image:none!important;
+  border-inline-end-color:rgb(var(--awe-line) / .115)!important;
+}
+body[data-awe-mode="light"] [data-awe-surface="sidebar"] {
+  --awe-accent: 61 112 196;
+  --awe-tint: var(--awe-accent);
+  --awe-pressed: 15 41 82;
+  --awe-caption: 33 53 86;
+  --awe-quiet: 49 71 103;
+  --awe-selection: .13;
+  --awe-hover: .09;
+}
+/* The desktop's virtualized list paints both the positioned row and the
+   label. Clear only the heading wrappers, keeping popovers and menus solid. */
+[data-awe-surface="sidebar"] [data-testid="conversation-list-sidebar"] :is(
+  .bg-sidebar:has([data-testid="section-header"]),
+  .bg-sidebar:has([data-testid="project-header-container"]),
+  [data-testid="section-header"],[data-testid="section-header"] .bg-sidebar,
+  [data-testid="project-header-container"],[data-testid="project-header"],
+  [data-testid="project-header-actions"].bg-sidebar
+) {
+  background:transparent!important;
+  box-shadow:none!important;
+}
+[data-awe-surface="sidebar"] :is([data-testid="section-header"],[data-testid="project-header"]) {
+  color:rgb(var(--awe-caption) / .94)!important;
+  text-shadow:0 1px 3px rgb(var(--awe-ink) / .45);
+}
+[data-awe-surface="sidebar"] [data-testid="conversation-list-sidebar"] [data-testid="section-header"] {
+  color:rgb(var(--awe-quiet) / .91)!important;
+}
+[data-awe-surface="sidebar"] :is([data-testid="section-header"],[data-testid="project-header"],
+  [data-testid="conversation-row-sidebar"]) .text-muted-foreground {
+  color:rgb(var(--awe-quiet) / .86)!important;
+}
+[data-awe-surface="sidebar"] [data-testid="conversation-row-sidebar"][data-selected="true"] .text-muted-foreground {
+  color:rgb(var(--awe-pressed) / .9)!important;
+}
+[data-awe-surface="sidebar"] [data-testid="conversation-list-sidebar"][data-awe-scrolled] .bg-sidebar:has(> [data-testid="section-header"]) {
+  background-color:rgb(var(--awe-ink) / .8)!important;
+  border-radius:7px;
+}
+[data-awe-surface="sidebar"] :is(
+  [data-testid="sidebar-navigation-items"] :is(a,button,[role="button"]),
+  [data-testid="settings-button"],[data-testid="conversation-row-sidebar"],[data-testid="project-header"]
+):where(:not(:disabled,[aria-disabled="true"])):hover {
+  background:rgb(var(--awe-accent) / var(--awe-hover))!important;
+}
+/* Paint the native row itself. No new elements, no changes to its size, no
+   blur or compositor layer per item, including while switching projects. */
+body[data-awe-mode] [data-awe-surface="sidebar"] :is(
+  [data-testid="new-conversation-button"],
+  [data-testid="sidebar-navigation-items"] :is(.agy-sidebar-raised,[aria-current="page"],[data-selected="true"]),
+  [data-testid="conversation-row-sidebar"]:is([data-selected="true"],[aria-current="page"],[aria-selected="true"])
+) {
+  --awe-fill: var(--awe-selection);
+  background:rgb(var(--awe-tint) / var(--awe-fill))!important;
+  box-shadow:inset 0 0 0 1px rgb(var(--awe-accent) / .29)!important;
+  border-color:transparent!important;
+  color:rgb(var(--awe-pressed))!important;
+  text-shadow:0 1px 2px rgb(var(--awe-ink) / .48);
+}
+body[data-awe-mode] [data-awe-surface="sidebar"] :is([data-testid="new-conversation-button"],[data-testid="conversation-row-sidebar"],.agy-sidebar-raised):hover {
+  --awe-fill:calc(var(--awe-selection) + .07);
+}
+/* A uniform selection, including the rounded left corners. The keyboard
+   outline on the link is independent of the selected state. */
+body[data-awe-mode] [data-awe-surface="sidebar"] [data-testid="conversation-row-sidebar"]:is(
+  [data-selected="true"],[aria-current="page"],[aria-selected="true"]
+) {
+  box-shadow:inset 0 0 0 1px rgb(var(--awe-accent) / .18)!important;
+}
+[data-awe-surface="sidebar"] [data-testid="conversation-row-sidebar"]:is([data-selected="true"],:hover)>a {
+  background:transparent!important;
+}
+/* Antigravity paints opaque gradients behind both the hover actions and
+   keyboard shortcut. Reserve the two icon slots so the title truncates
+   before them. Keep the native hit targets and visibility rules. */
+[data-awe-surface="sidebar"] [data-testid="conversation-row-sidebar"] :is(
+  .agy-row-actions,.agy-row-shortcut-badge,[data-testid="sidebar-row-shortcut-badge"]
+)::before {
+  content:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+[data-awe-surface="sidebar"] [data-testid="conversation-row-sidebar"] > .shrink-0:has(.agy-row-actions) {
+  min-inline-size:max(46px,2.875rem);
+  justify-content:flex-end;
+}
+[data-awe-surface="sidebar"] [data-testid="conversation-row-sidebar"] .agy-row-actions > button {
+  color:rgb(var(--awe-pressed) / .93)!important;
+  background:transparent!important;
+}
+[data-awe-surface="sidebar"] [data-testid="conversation-row-sidebar"] .agy-row-actions > button:is(:hover,:focus-visible,[aria-expanded="true"]) {
+  background:rgb(var(--awe-accent) / .22)!important;
+  color:rgb(var(--awe-pressed))!important;
+}
+[data-awe-surface="sidebar"] :is([data-testid="new-conversation-button"],[data-testid="project-header"],
+  [data-testid="conversation-row-sidebar"],[data-testid="conversation-row-sidebar"]>a):focus-visible {
+  outline:2px solid rgb(var(--awe-accent) / .92)!important;outline-offset:-2px!important;
+}
+body[data-awe-mode] [data-awe-surface="titlebar"] {
+  background-color:rgb(var(--awe-ink) / calc(var(--awe-glass, .72) * .55))!important;
+  background-image:none!important;
+}
+body[data-awe-mode] [data-awe-surface="titlebar"] [data-testid="title-menu-bar-item"] {
+  text-shadow:0 1px 3px rgb(var(--awe-ink) / .55);
+}
+body[data-awe-mode] [data-awe-surface="titlebar"] [data-testid="title-menu-bar-item"]:not(:hover,:focus-visible,:disabled,[aria-expanded="true"]) {
+  color:rgb(var(--awe-line) / .94);
+}
+body[data-awe-mode] [data-awe-surface="sidebar"] .text-muted-foreground {
+  text-shadow:0 1px 3px rgb(var(--awe-ink) / .6);
+}
+body[data-awe-mode] [data-awe-surface="chat"] {
+  background-color:rgb(var(--awe-ink) / calc(.18 + var(--awe-glass) * .49))!important;
+  background-image:none!important;
+  border-color:rgb(var(--awe-line) / .1)!important;
+}
+body[data-awe-mode] [data-awe-surface="composer"] {
+  background-color:rgb(var(--awe-ink) / calc(.17 + var(--awe-glass) * .83))!important;
+  border-color:rgb(var(--awe-line) / .2)!important;
+  box-shadow:none!important;
+}
+body[data-awe-mode] [data-awe-surface="glass"] {
+  background-color:rgb(var(--awe-ink) / max(.57,var(--awe-glass)))!important;
+  background-image:none!important;
+}
+body[data-awe-mode] [data-awe-surface="sidebar"] :is([data-testid="sidebar-navigation-items"],[data-testid="conversation-list-sidebar"]),
+body[data-awe-mode] [data-awe-surface="sidebar"] .bg-sidebar:has([data-testid="sidebar-navigation-items"]),
+body[data-awe-mode] [data-awe-surface="composer"] :is([data-testid="agent-input-box"],[data-testid="composer-context-bar"],[data-testid="composer-environment-bar"]),
+body[data-awe-mode] [data-awe-surface="chat"] :is([data-testid="chat-pane"],[data-testid="conversation-view"]):not([data-awe-surface]) {
+  background-color:transparent!important;
+}
+body[data-awe-mode] [data-awe-surface="chat"] [data-testid="planner-response-text"] {text-shadow:0 1px 4px rgb(var(--awe-ink) / .74)}
+[data-agy-we-group] {
+  display:block; box-sizing:border-box; width:100%; min-width:0; flex:none;
+  padding:6px 4px; margin:0; border:0 solid color-mix(in srgb,currentColor 11%,transparent);
+}
+[data-agy-we-group][data-top-line] {border-top-width:1px}
+[data-agy-we-group][data-bottom-line] {border-bottom-width:1px}
+[data-agy-we-menu] {
+  display:flex; align-items:center; justify-content:flex-start; gap:8px; box-sizing:border-box; width:100%; min-height:34px;
+  padding:7px 7px; margin:0; border:0; border-radius:8px; background:none;
+  color:inherit; font:inherit; font-size:13px; line-height:1.45; text-align:start; cursor:pointer;
+  overflow-wrap:anywhere; -webkit-app-region:no-drag;
+}
+[data-agy-we-menu] svg {flex:none}
+[data-agy-we-menu] span {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-agy-we-menu]:hover {background-color:rgb(131 152 184 / .14)}
+[data-agy-we-menu][aria-pressed="true"] {background:rgb(111 160 247 / .2);color:#a9ceff;font-weight:550}
+[data-agy-we-menu][data-light][aria-pressed="true"] {color:#235eab}
+[data-agy-we-menu]:focus-visible {outline:2px solid #80baff;outline-offset:-2px}
+[data-agy-we-veiled] {visibility:hidden!important; pointer-events:none!important}
+@media (prefers-reduced-motion:reduce) { #agy-we-background * {transition:none!important} }

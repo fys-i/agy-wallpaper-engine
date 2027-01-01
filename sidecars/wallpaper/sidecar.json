@@ -1,0 +1,8 @@
+{
+  "command": "node",
+  "args": ["main.mjs"],
+  "restart_policy": "on-failure",
+  "display_name": "agy-wallpaper-engine",
+  "description": "通过本机现有的 Antigravity 界面调试连接提供壁纸和设置页。打开壁纸库时才扫描 Steam。",
+  "env": { "NODE_USE_ENV_PROXY": "0" }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <linearGradient id="night" x1="0" x2=".36" y2="1"><stop stop-color="#192a5c"/><stop offset="1" stop-color="#28489a"/></linearGradient>
+    <linearGradient id="sea" x2="1" y2=".2"><stop stop-color="#77e6ee"/><stop offset="1" stop-color="#b8acff"/></linearGradient>
+    <clipPath id="edge"><rect x="15" y="15" width="130" height="130" rx="36"/></clipPath>
+  </defs>
+  <g clip-path="url(#edge)">
+    <path fill="url(#night)" d="M15 15h130v130H15z"/>
+    <path fill="#eefaff" d="m104 28 5 16 16 5-16 5-5 16-5-16-16-5 16-5z"/>
+    <circle cx="56" cy="52" r="4" fill="#a3efff"/>
+    <path d="M10 111Q32 107 50 80Q62 61 78 80L113 116H10" fill="#718ff4"/>
+    <path d="M12 113Q55 126 89 92Q113 67 147 85V148H12" fill="url(#sea)"/>
+    <path d="M16 130Q50 98 97 122Q121 132 146 105V149H16" fill="#2d54a5"/>
+  </g>
+</svg>

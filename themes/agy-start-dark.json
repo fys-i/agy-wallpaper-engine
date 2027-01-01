@@ -1,0 +1,21 @@
+{
+  "id": "agy-start-dark",
+  "label": "Agy 启动壁纸",
+  "mode": "dark",
+  "seeds": {
+    "background": "#141a29",
+    "homeGlow": "#00000000"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/agy-start.webp",
+      "rendering": "auto",
+      "opacity": 0.72
+    },
+    "chat": {
+      "src": "assets/agy-start.webp",
+      "rendering": "auto",
+      "opacity": 0.22
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "agy-wallpaper-engine",
+  "displayName": "agy-wallpaper-engine",
+  "version": "0.1.6",
+  "description": "在 Antigravity 首页和会话中使用本机 Steam Wallpaper Engine 壁纸。通过已有的本机调试接口接入设置，仅按需加载场景。",
+  "logo": "assets/logo.svg"
+}

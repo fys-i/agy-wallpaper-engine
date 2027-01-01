@@ -1,0 +1,15 @@
+{
+  "name": "agy-wallpaper-engine",
+  "version": "0.1.6",
+  "private": true,
+  "description": "Local Wallpaper Engine backgrounds for Antigravity Desktop",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node --test tests/library.test.mjs",
+    "check:renderer": "node tools/prepare-renderer.mjs --check-renderer",
+    "build:renderer": "node tools/prepare-renderer.mjs"
+  }
+}
